@@ -1,0 +1,4 @@
+.coverage
+.pytest_cache/
+app.egg-info/
+__pycache__/
