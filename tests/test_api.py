@@ -27,7 +27,7 @@ def test_calc_divide_zero_returns_400() -> None:
     assert response.status_code == 400
 
 
-@pytest.mark.asyncio
+@pytest.mark.anyio
 async def test_async_httpx_health() -> None:
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as ac:
