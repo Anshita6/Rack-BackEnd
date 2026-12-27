@@ -5,11 +5,15 @@ Defines the app, its data model and its HTTP endpoints.
 Run locally with:
     uv run fastapi dev app/main.py
 """
+
 from fastapi import FastAPI
 from pydantic import BaseModel
+
 from app.core.config import settings
 
+# The title and version appear on the auto-generated docs page (/docs)
 app = FastAPI(title=settings.app_name, version=settings.app_version)
+
 
 class Item(BaseModel):
     """An item, used for both the request and the response body.
@@ -18,6 +22,7 @@ class Item(BaseModel):
         name: Name of the item.
         price: Price of the item. No range limit is enforced.
     """
+
     name: str
     price: float
 
