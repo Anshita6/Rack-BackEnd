@@ -7,6 +7,25 @@ dependencies = [
     "pydantic>=2.14",
 ]
 
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",   # style errors
+    "W",   # style warnings
+    "F",   # unused imports, undefined names
+    "I",   # import sorting
+    "B",   # likely bugs
+    "UP",  # outdated syntax
+    "SIM", # code that can be simplified
+    "D",   # docstrings
+]
+ignore = ["D104"]  # allow empty __init__.py files
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
