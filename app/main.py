@@ -7,9 +7,9 @@ Run locally with:
 """
 from fastapi import FastAPI
 from pydantic import BaseModel
+from app.core.config import settings
 
-app = FastAPI(title="FastAPI Project", version="0.1.0")
-
+app = FastAPI(title=settings.app_name, version=settings.app_version)
 
 class Item(BaseModel):
     """An item, used for both the request and the response body.
